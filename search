@@ -1,0 +1,8 @@
+#!/bin/sh
+# This is a developer command for the search tool. It can also be operated via the HTML GUI.
+source .venv/bin/activate
+if [[ "$1" == "-h" ]]; then
+	echo "  usage: search [-h] [-b directory | query]"
+	exit
+fi
+python3 -m indexing.main "$@"
