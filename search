@@ -1,8 +1,19 @@
-#!/bin/sh
+#!/bin/bash
 # This is a developer command for the search tool. It can also be operated via the HTML GUI.
+
+dump_directory="./index-dump"
 source .venv/bin/activate
 if [[ "$1" == "-h" ]]; then
 	echo "  usage: search [-h] [-b directory | query]"
-	exit
+	exit 0
+elif [[ "$1" == "-b" ]]; then
+	if [[ -d "$2" ]]; then
+	    mkdir -p "$dump_directory"
+	    target_path=$(realpath "$2")
+	    ln -sfn "$target_path" "$dump_directory/targetdir"
+	else
+	    echo " No such directory: $2" >&2
+	    exit 1
+	fi
 fi
-python3 -m indexing.main "$@"
+python3 -m indexer.main "$@"
