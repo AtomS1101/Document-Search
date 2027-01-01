@@ -24,7 +24,7 @@ pip install jaconv pymupdf
 
 ## Examples
 ```sh
-search -b ~/Documents
-search "Faraday's Law"
-search "inductance"
+./search -b ~/Documents
+./search "Faraday's Law"
+./search "inductance"
 ```

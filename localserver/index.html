@@ -1,0 +1,41 @@
+<!-- Please open this through a localhost server. -->
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+	<meta charset="UTF-8">
+	<title>Document Search</title>
+</head>
+<body>
+	<search>
+		<input id="searchQuery" type="search" name="q" placeholder="Enter keywords..." required>
+		<p id="loading"></p>
+		<p id="result"></p>
+	</search>
+	<script>
+	const searchInput = document.getElementById("searchQuery");
+	const loading = document.getElementById("loading");
+	const result = document.getElementById("result");
+
+	searchInput.addEventListener("input", (e) => {
+		loading.textContent = "Loading...";
+		const keyword = e.target.value;
+		fetch('/api/search', {
+			method: 'POST',
+			headers: { 'Content-Type': 'application/json' },
+			body: JSON.stringify({ "query": keyword })
+		})
+		.then(res => res.json())
+		.then(data => {
+			loading.textContent = "";
+			for (let i = 0; i < data.length; i++) {
+				const a = document.createElement("a");
+				a.href = data[i].file;
+				a.textContent = `P.${data[i].page} ${data[i].file}`;
+				result.appendChild(document.createElement("br"));
+				result.appendChild(a);
+			}
+		});
+	});
+	</script>
+</body>
+</html>
